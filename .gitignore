@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+project_outputs.zip
+.ipynb_checkpoints/

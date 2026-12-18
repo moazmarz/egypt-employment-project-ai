@@ -1,0 +1,259 @@
+{
+ "data": {
+  "rows_raw": 1198,
+  "rows_kept": 1189,
+  "employed_share": 0.535744322960471,
+  "features": 32
+ },
+ "spearman": {
+  "female": -0.5085102363880942,
+  "region_upper": -0.15833812429852193,
+  "women_leaders_ok": -0.07041503504154216,
+  "lived_poverty_index": -0.058354917005533746,
+  "concrete_roof": -0.015687548959669114,
+  "household_adults": -0.01130713998840603,
+  "relative_living_conditions": -0.001714753547656921,
+  "own_living_conditions": 0.0025021993422644135,
+  "age": 0.009432174852886678,
+  "tv_news": 0.030049821187775813,
+  "remittances": 0.03306067534760315,
+  "lives_in_flat": 0.04229932190195286,
+  "region_frontier": 0.050174831526234934,
+  "urban": 0.05317034899619756,
+  "owns_radio": 0.05911626823933424,
+  "region_lower": 0.05946592848839674,
+  "owns_tv": 0.06307557267291734,
+  "social_media_news": 0.0673028416304846,
+  "voluntary_member": 0.06804251715727769,
+  "internet_use": 0.09919086658162724,
+  "electricity_reliability": 0.10912653066586707,
+  "owns_mobile": 0.1336206694317948,
+  "education": 0.15753395533753917,
+  "mobile_use": 0.16268760649134345,
+  "discuss_politics": 0.17754942849280447,
+  "raise_issue": 0.18603521370710155,
+  "community_meeting": 0.18731217945897013,
+  "interest_public_affairs": 0.18856783617292916,
+  "religious_practice": 0.1932342909359489,
+  "contact_official": 0.1950491414772722,
+  "close_to_party": 0.2074756070827817,
+  "owns_vehicle": 0.2562465383010033
+ },
+ "split": {
+  "train": 831,
+  "validation": 179,
+  "test": 179
+ },
+ "tuning": {
+  "k-NN": {
+   "params": "{'n_neighbors': 21, 'weights': 'distance'}",
+   "cv_f1": 0.7405059376372595,
+   "cv_std": 0.03138261610029931
+  },
+  "Logistic Regression (own)": {
+   "params": "{'lam': 0.01}",
+   "cv_f1": 0.7627544863695193,
+   "cv_std": 0.029040430050802233
+  },
+  "Decision Tree (own)": {
+   "params": "{'max_depth': 5, 'min_samples_leaf': 1}",
+   "cv_f1": 0.7915395315782344,
+   "cv_std": 0.03290648700403957
+  },
+  "Random Forest": {
+   "params": "{'max_depth': None, 'max_features': 0.5, 'min_samples_leaf': 5}",
+   "cv_f1": 0.8068072886999573,
+   "cv_std": 0.03360986380145546
+  }
+ },
+ "validation": {
+  "Majority baseline": {
+   "Accuracy": 0.5363128491620112,
+   "Precision": 0.5363128491620112,
+   "Recall": 1.0,
+   "F1": 0.6981818181818182,
+   "Macro-F1": 0.6981818181818182,
+   "ROC-AUC": 0.5
+  },
+  "k-NN": {
+   "Accuracy": 0.776536312849162,
+   "Precision": 0.7692307692307693,
+   "Recall": 0.8333333333333334,
+   "F1": 0.8,
+   "Macro-F1": 0.7734177215189874,
+   "ROC-AUC": 0.8270582329317269
+  },
+  "Logistic Regression (own)": {
+   "Accuracy": 0.7541899441340782,
+   "Precision": 0.782608695652174,
+   "Recall": 0.75,
+   "F1": 0.7659574468085107,
+   "Macro-F1": 0.7535669586983731,
+   "ROC-AUC": 0.8205321285140562
+  },
+  "Decision Tree (own)": {
+   "Accuracy": 0.7486033519553073,
+   "Precision": 0.7931034482758621,
+   "Recall": 0.71875,
+   "F1": 0.7540983606557378,
+   "Macro-F1": 0.7484777517564403,
+   "ROC-AUC": 0.8040913654618473
+  },
+  "Random Forest": {
+   "Accuracy": 0.7821229050279329,
+   "Precision": 0.8,
+   "Recall": 0.7916666666666666,
+   "F1": 0.7958115183246073,
+   "Macro-F1": 0.7811392920964353,
+   "ROC-AUC": 0.8866716867469879
+  }
+ },
+ "selected": "Random Forest",
+ "ablation": [
+  {
+   "Blocks used": "Demographics",
+   "Last block added": "Demographics",
+   "Features": 8,
+   "Logistic Regression (own)": 0.7576052198300113,
+   "Decision Tree (own)": 0.7818513789844893,
+   "Random Forest": 0.8014131503250528
+  },
+  {
+   "Blocks used": "Demographics + Living conditions",
+   "Last block added": "Living conditions",
+   "Features": 12,
+   "Logistic Regression (own)": 0.7575867118956872,
+   "Decision Tree (own)": 0.7794767104171451,
+   "Random Forest": 0.7934858374054654
+  },
+  {
+   "Blocks used": "Demographics + Living conditions + Assets & connectivity",
+   "Last block added": "Assets & connectivity",
+   "Features": 20,
+   "Logistic Regression (own)": 0.765321546613967,
+   "Decision Tree (own)": 0.7867217904192244,
+   "Random Forest": 0.8055247672901988
+  },
+  {
+   "Blocks used": "Demographics + Living conditions + Assets & connectivity + Housing & services",
+   "Last block added": "Housing & services",
+   "Features": 23,
+   "Logistic Regression (own)": 0.7583232015542464,
+   "Decision Tree (own)": 0.7866994441535774,
+   "Random Forest": 0.8114703381391217
+  },
+  {
+   "Blocks used": "Demographics + Living conditions + Assets & connectivity + Housing & services + Civic life & attitudes",
+   "Last block added": "Civic life & attitudes",
+   "Features": 32,
+   "Logistic Regression (own)": 0.7627544863695193,
+   "Decision Tree (own)": 0.7915395315782344,
+   "Random Forest": 0.8068072886999573
+  },
+  {
+   "Blocks used": "All blocks, gender removed",
+   "Last block added": "(gender removed)",
+   "Features": 31,
+   "Logistic Regression (own)": 0.6860063766496509,
+   "Decision Tree (own)": 0.6466143549280495,
+   "Random Forest": 0.7234837961203187
+  }
+ ],
+ "test": {
+  "Accuracy": {
+   "Value": 0.7877094972067039,
+   "CI 2.5%": 0.7262569832402235,
+   "CI 97.5%": 0.8491620111731844
+  },
+  "Precision": {
+   "Value": 0.7843137254901961,
+   "CI 2.5%": 0.6990062282469317,
+   "CI 97.5%": 0.8623853211009175
+  },
+  "Recall": {
+   "Value": 0.8333333333333334,
+   "CI 2.5%": 0.7578662873399715,
+   "CI 97.5%": 0.9032355227361056
+  },
+  "F1": {
+   "Value": 0.8080808080808081,
+   "CI 2.5%": 0.745945945945946,
+   "CI 97.5%": 0.8640837683563447
+  },
+  "Macro-F1": {
+   "Value": 0.7852904040404041,
+   "CI 2.5%": 0.7227797702925781,
+   "CI 97.5%": 0.8442254432694357
+  },
+  "ROC-AUC": {
+   "Value": 0.8805220883534136,
+   "CI 2.5%": 0.8301442956292767,
+   "CI 97.5%": 0.9268564656652509
+  }
+ },
+ "fairness_gender": {
+  "Female": {
+   "n": 89.0,
+   "Recorded employed": 0.2808988764044944,
+   "Predicted employed": 0.1797752808988764,
+   "Accuracy": 0.7640449438202247,
+   "TPR (recall)": 0.4,
+   "FPR": 0.09375,
+   "FNR": 0.6
+  },
+  "Male": {
+   "n": 90.0,
+   "Recorded employed": 0.7888888888888889,
+   "Predicted employed": 0.9555555555555556,
+   "Accuracy": 0.8111111111111111,
+   "TPR (recall)": 0.9859154929577465,
+   "FPR": 0.8421052631578947,
+   "FNR": 0.014084507042253521
+  }
+ },
+ "gender_recall_gap_ci": [
+  0.5859154929577465,
+  0.3862966133942161,
+  0.7857142857142857
+ ],
+ "mitigation": {
+  "A) Original model": {
+   "Accuracy": 0.7877094972067039,
+   "Macro-F1": 0.7852904040404041,
+   "Recall men": 0.9859154929577465,
+   "Recall women": 0.4,
+   "Recall gap": 0.5859154929577465,
+   "FPR men": 0.8421052631578947,
+   "FPR women": 0.09375,
+   "Predicted employed men": 0.9555555555555556,
+   "Predicted employed women": 0.1797752808988764
+  },
+  "B) Gender removed": {
+   "Accuracy": 0.6983240223463687,
+   "Macro-F1": 0.6941139240506329,
+   "Recall men": 0.7887323943661971,
+   "Recall women": 0.68,
+   "Recall gap": 0.10873239436619708,
+   "FPR men": 0.3684210526315789,
+   "FPR women": 0.375,
+   "Predicted employed men": 0.7,
+   "Predicted employed women": 0.4606741573033708
+  },
+  "C) Equal-opportunity thresholds": {
+   "Accuracy": 0.6927374301675978,
+   "Macro-F1": 0.6825934165135248,
+   "Recall men": 0.8028169014084507,
+   "Recall women": 0.84,
+   "Recall gap": -0.037183098591549224,
+   "FPR men": 0.3157894736842105,
+   "FPR women": 0.484375,
+   "Predicted employed men": 0.7,
+   "Predicted employed women": 0.5842696629213483
+  }
+ },
+ "thresholds": {
+  "Female": 0.2406405139265046,
+  "Male": 0.7587216427363489
+ },
+ "target_recall": 0.7874306839186691
+}
